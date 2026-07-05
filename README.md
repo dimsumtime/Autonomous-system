@@ -201,19 +201,7 @@ If the robot wobbles or overshoots, keep these calm:
 - `TICK_S`, `SETTLE_S` — how long a pivot tick lasts and how long it waits for a fresh frame
   (`SETTLE_S` must be longer than the measured latency)
 
----
 
-## Troubleshooting
-
-| Problem | Check |
-|---|---|
-| No positions published | Is marker 0 in view? `mv.py` needs it to set the scale. Is the broker up? |
-| Robot does not move | Right `ROBOT_ID`? On Wi-Fi (LED on)? Battery charged? Failsafe stopping it (commands arriving <1 s apart)? |
-| Robot wobbles / overshoots | Re-run `Cali.py`; lower `MAX_TURN`/`TURN_GAIN`; raise `SETTLE_S`. |
-| Robot drives out of frame | Known issue during the grab-nudge; keep the robot away from the arena edge, or shorten the nudge. |
-| Cube not detected | Re-tune the HSV range in `mv.py` for your lighting; check the light is diffuse and steady. |
-| High latency | Use a local broker (not a cloud one) and keep everything on the same Wi-Fi. |
-| Marker 0 leaves the frame | `mv.py` keeps the last known scale and shows a warning; re-seat the camera and recalibrate. |
 
 ---
 
